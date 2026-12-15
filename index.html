@@ -1,1 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velo</title>
+  <link id="favicon" rel="icon" href="">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --glass: rgba(20, 27, 45, 0.78);
+      --glass-hover: rgba(35, 46, 75, 0.88);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.3s ease;
+    }
+
+    /* Glassmorphism Navigation Bar */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { font-size: 1.3rem; font-weight: 800; margin-right: 18px; color: var(--accent); letter-spacing: -0.5px; }
+    
+    button {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 8px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    button:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+    button.active { background: var(--accent); color: #090d16; }
+    .cloak-btn { margin-left: auto; background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border); }
+
+    /* Layout & Search */
+    .container { padding: 32px 24px; max-width: 1150px; margin: auto; }
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    /* Filter Pills */
+    .tags { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .tag-btn { background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 0.85rem; }
+
+    /* Clean Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      padding: 26px 16px;
+      border-radius: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .card:hover { transform: translateY(-4px); background: var(--glass-hover); border-color: var(--accent); }
+    .card span { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 6px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.6px; }
+
+    /* Settings & Customization Boxes */
+    .panel {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .panel h3 { margin-top: 0; color: var(--accent); font-size: 1.1rem; }
+    .panel p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .action-btn { background: var(--accent); color: #090d16; }
+    .outline-btn { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text); }
+    .outline-btn:hover { border-color: var(--accent); }
+
+    /* Full-Screen Overlay */
+    #embed-modal { display: none; position: fixed; inset: 0; background: #000; flex-direction: column; z-index: 100; }
+    #embed-modal .top-bar { padding: 10px 20px; background: #111827; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    #embed-frame { width: 100%; height: 100%; border: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="brand">Velo</div>
+    <button id="btn-games" class="active" onclick="showTab('games')">Games</button>
+    <button id="btn-media" onclick="showTab('media')">Movies & TV</button>
+    <button id="btn-apps" onclick="showTab('apps')">Apps</button>
+    <button id="btn-settings" onclick="showTab('settings')">Customize & Cloak</button>
+    <button class="cloak-btn" onclick="openCloaked()">about:blank Cloak</button>
+  </nav>
+
+  <!-- TAB 1: GAMES -->
+  <div id="games-view" class="container">
+    <input type="text" id="search" placeholder="Search games..." onkeyup="filterGames()">
+    <div class="tags">
+      <button class="tag-btn active" onclick="filterByTag('all', this)">All</button>
+      <button class="tag-btn" onclick="filterByTag('puzzle', this)">Puzzle</button>
+      <button class="tag-btn" onclick="filterByTag('arcade', this)">Arcade</button>
+      <button class="tag-btn" onclick="filterByTag('action', this)">Action</button>
+    </div>
+    <div class="grid">
+      <div class="card" data-tag="puzzle" onclick="openEmbed('https://play2048.co')">2048<span>Puzzle</span></div>
+      <div class="card" data-tag="arcade" onclick="openEmbed('https://hextris.io')">Hextris<span>Arcade</span></div>
+      <div class="card" data-tag="arcade" onclick="openEmbed('https://flappybird.io')">Flappy Bird<span>Arcade</span></div>
+      <div class="card" data-tag="action" onclick="openEmbed('https://chromedino.com')">Chrome Dino<span>Action</span></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: MOVIES & TV (Clean, legal free streaming platforms) -->
+  <div id="media-view" class="container" style="display: none;">
+    <div class="grid">
+      <div class="card" onclick="openEmbed('https://archive.org')">Internet Archive<span>Free Classic Movies</span></div>
+      <div class="card" onclick="openEmbed('https://pluto.tv')">Pluto TV<span>Free Live TV & Movies</span></div>
+      <div class="card" onclick="openEmbed('https://tubitv.com')">Tubi TV<span>Free Movies & Shows</span></div>
+      <div class="card" onclick="openEmbed('https://youtube-nocookie.com')">Lofi Radio<span>24/7 Chill Stream</span></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: APPS -->
+  <div id="apps-view" class="container" style="display: none;">
+    <div class="grid">
+      <div class="card" onclick="openEmbed('https://photopea.com')">Photopea<span>Photo Editor</span></div>
+      <div class="card" onclick="openEmbed('https://excalidraw.com')">Excalidraw<span>Whiteboard</span></div>
+      <div class="card" onclick="openEmbed('https://desmos.com')">Desmos<span>Calculator</span></div>
+      <div class="card" onclick="openEmbed('https://vscode.dev')">VS Code<span>Code Editor</span></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: CUSTOMIZE, WALLPAPERS & CLOAKING -->
+  <div id="settings-view" class="container" style="display: none;">
+    
+    <!-- Color Themes -->
+    <div class="panel">
+      <h3>Color Themes</h3>
+      <p>Switch your hub's accent and background color scheme:</p>
+      <div class="row">
+        <button class="outline-btn" onclick="setTheme('#0b0f19', '#38bdf8')">Midnight Sky (Default)</button>
+        <button class="outline-btn" onclick="setTheme('#000000', '#22c55e')">OLED Matrix Green</button>
+        <button class="outline-btn" onclick="setTheme('#120d1d', '#c084fc')">Cyber Violet</button>
+        <button class="outline-btn" onclick="setTheme('#180c0c', '#fb7185')">Crimson Rose</button>
+        <button class="outline-btn" onclick="setTheme('#0c1412', '#2dd4bf')">Emerald Mint</button>
+      </div>
+    </div>
+
+    <!-- Custom Wallpaper (Link OR File Upload) -->
+    <div class="panel">
+      <h3>Custom Background Wallpaper</h3>
+      <p>Paste any image URL or upload a wallpaper directly from your device:</p>
+      <div class="row" style="margin-bottom: 12px;">
+        <input type="text" id="bg-url-input" placeholder="Paste image link (https://...)" style="margin: 0; flex: 1;">
+        <button class="action-btn" onclick="applyWallpaperUrl()">Set Link</button>
+      </div>
+      <div class="row">
+        <input type="file" id="bg-file-input" accept="image/*" onchange="uploadWallpaperFile(event)" style="color: var(--muted);">
+        <button class="outline-btn" onclick="clearWallpaper()">Remove Wallpaper</button>
+      </div>
+    </div>
+
+    <!-- Tab Cloaking -->
+    <div class="panel">
+      <h3>Tab Cloaker</h3>
+      <p>Disguise your browser tab's title and icon instantly (or press <strong>ESC</strong> anytime for a panic redirect):</p>
+      <div class="row">
+        <button class="outline-btn" onclick="setCloak('My Drive - Google Drive', 'https://gstatic.com')">Google Drive</button>
+        <button class="outline-btn" onclick="setCloak('Untitled document - Google Docs', 'https://gstatic.com')">Google Docs</button>
+        <button class="outline-btn" onclick="setCloak('Dashboard', 'https://cloudfront.net')">Canvas</button>
+        <button class="outline-btn" onclick="setCloak('Velo', '')">Reset Default</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FULL-SCREEN PLAYER OVERLAY -->
+  <div id="embed-modal">
+    <div class="top-bar">
+      <span style="font-size: 0.85rem; color: var(--muted);">Press <strong>ESC</strong> anytime for panic redirect</span>
+      <button style="background: #ef4444; color: white;" onclick="closeEmbed()">Close</button>
+    </div>
+    <iframe id="embed-frame"></iframe>
 
