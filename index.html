@@ -231,4 +231,31 @@
   <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="app-card">Instagram</a>
   <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="app-card">TikTok</a>
 </div>
+  <div id="games-view" class="container">
+    <input type="text" id="search" placeholder="Search 1,000+ games..." onkeyup="searchAllGames()">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+      <div class="tags" style="margin-bottom: 0;">
+        <button class="tag-btn active" onclick="filterCategory('all', this)">All</button>
+        <button class="tag-btn" onclick="filterCategory('Action', this)">Action</button>
+        <button class="tag-btn" onclick="filterCategory('Arcade', this)">Arcade</button>
+        <button class="tag-btn" onclick="filterCategory('Puzzle', this)">Puzzle</button>
+        <button class="tag-btn" onclick="filterCategory('Racing', this)">Racing</button>
+        <button class="tag-btn" onclick="filterCategory('Sports', this)">Sports</button>
+        <button class="tag-btn" onclick="filterCategory('Shooter', this)">Shooter</button>
+      </div>
+      <span id="game-count" style="font-size: 0.85rem; color: var(--muted);"></span>
+    </div>
+
+    <!-- All 1,000+ games automatically appear inside this grid -->
+    <div class="grid" id="dynamic-game-grid"></div>
+
+    <div style="text-align: center; margin-top: 28px;">
+      <button id="load-more-btn" class="action-btn" onclick="loadMoreGames()">Load 40 More Games</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script src="games.js"></script>
+</body>
+</html>
 
