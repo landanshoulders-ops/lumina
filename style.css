@@ -7,22 +7,22 @@
   --border: rgba(255, 255, 255, 0.12);
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
-  --accent: #6366f1;
-  --glow-1: rgba(99, 102, 241, 0.35);
-  --glow-2: rgba(236, 72, 153, 0.25);
+  --accent: #f59e0b;
+  --glow-1: rgba(124, 58, 237, 0.35);
+  --glow-2: rgba(59, 130, 246, 0.25);
   --bg-image: none;
 }
 
 [data-theme="light"] {
   --bg-color: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.72);
+  --surface: rgba(255, 255, 255, 0.75);
   --surface-hover: rgba(255, 255, 255, 0.95);
   --border: rgba(0, 0, 0, 0.08);
   --text-main: #0f172a;
   --text-muted: #475569;
-  --accent: #4f46e5;
-  --glow-1: rgba(99, 102, 241, 0.2);
-  --glow-2: rgba(14, 165, 233, 0.2);
+  --accent: #d97706;
+  --glow-1: rgba(124, 58, 237, 0.18);
+  --glow-2: rgba(59, 130, 246, 0.18);
 }
 
 * {
@@ -44,7 +44,6 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Ambient Lighting Orbs */
 .ambient-light {
   position: fixed;
   inset: 0;
@@ -83,7 +82,6 @@ body {
   100% { transform: translate(60px, 40px) scale(1.15); }
 }
 
-/* Header & Navigation Bar */
 header {
   display: flex;
   flex-wrap: wrap;
@@ -92,7 +90,7 @@ header {
   gap: 1rem;
   padding: 1rem 1.75rem;
   margin: 1.25rem auto;
-  max-width: 1200px;
+  max-width: 1250px;
   background: var(--surface);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -104,7 +102,7 @@ header {
   font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #818cf8, #f472b6);
+  background: linear-gradient(135deg, #f59e0b, #a855f7);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -157,8 +155,8 @@ nav {
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--accent);
-  color: #fff;
-  font-weight: 600;
+  color: #090b10;
+  font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
   transition: transform 0.15s ease, opacity 0.2s ease;
@@ -174,17 +172,10 @@ nav {
   color: var(--text-main);
 }
 
-/* Main Content Layout */
 main {
-  max-width: 1200px;
-  margin: 2rem auto;
+  max-width: 1250px;
+  margin: 1.5rem auto;
   padding: 0 1.5rem;
-  animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 h2 {
@@ -193,7 +184,6 @@ h2 {
   font-weight: 800;
 }
 
-/* Cards & Grids */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -226,7 +216,6 @@ h2 {
   font-size: 0.9rem;
 }
 
-/* Glass Panels & Form Inputs */
 .settings-panel {
   background: var(--surface);
   backdrop-filter: blur(18px);
@@ -291,4 +280,29 @@ input[type="text"]:focus,
 input[type="number"]:focus,
 select:focus {
   border-color: var(--accent);
+}
+
+.site-footer {
+  max-width: 1250px;
+  margin: 3.5rem auto 1.5rem;
+  padding: 1rem 1.75rem;
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.site-footer a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 0.35rem;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
 }
