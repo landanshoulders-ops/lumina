@@ -7,132 +7,207 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <style>
-    #introScreen {
-      position: fixed;
-      inset: 0;
+    /* Center Hero Layout like Screenshot 1 */
+    .hero-center {
+      min-height: calc(100vh - 110px);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 2rem;
-      z-index: 50;
-      background: rgba(9, 11, 16, 0.85);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      padding: 2rem 1rem;
+      position: relative;
     }
 
-    #introScreen.hidden {
-      opacity: 0;
-      visibility: hidden;
+    /* Flowing Purple/Blue Ambient Wave at Bottom */
+    .wave-glow {
+      position: fixed;
+      bottom: -180px;
+      left: -10%;
+      width: 120%;
+      height: 460px;
+      background: radial-gradient(ellipse at 30% 60%, rgba(124, 58, 237, 0.55), transparent 60%),
+                  radial-gradient(ellipse at 75% 50%, rgba(59, 130, 246, 0.5), transparent 60%);
+      filter: blur(75px);
+      z-index: -1;
       pointer-events: none;
+      animation: wavePulse 10s infinite alternate ease-in-out;
     }
 
-    .cursive-title {
+    @keyframes wavePulse {
+      0% { transform: translateY(0) scaleX(1); }
+      100% { transform: translateY(-25px) scaleX(1.05); }
+    }
+
+    .hero-cursive {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      font-size: clamp(3.8rem, 9vw, 6.8rem);
       font-weight: 400;
       color: #ffffff;
-      text-shadow: 0 4px 30px rgba(99, 102, 241, 0.6);
-      min-height: 1.3em;
-      margin-bottom: 1.5rem;
+      text-shadow: 0 0 35px rgba(255, 255, 255, 0.45), 0 0 70px rgba(139, 92, 246, 0.5);
+      margin-bottom: 1.25rem;
+      min-height: 1.25em;
     }
 
-    .cursor {
+    .cursor-bar {
       display: inline-block;
       width: 3px;
-      height: 0.9em;
-      background: #818cf8;
+      height: 0.85em;
+      background: #a78bfa;
       margin-left: 6px;
       vertical-align: middle;
-      animation: blink 0.8s infinite;
+      animation: blinkCursor 0.8s infinite;
     }
 
-    @keyframes blink {
+    @keyframes blinkCursor {
       0%, 50% { opacity: 1; }
       51%, 100% { opacity: 0; }
     }
 
-    .start-btn {
-      opacity: 0;
-      transform: translateY(12px);
-      padding: 0.9rem 2.4rem;
-      font-size: 1.1rem;
-      font-weight: 700;
-      border-radius: 999px;
+    .pill-search {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      background: rgba(15, 18, 26, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: linear-gradient(135deg, #6366f1, #ec4899);
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
-      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.2s ease;
+      border-radius: 999px;
+      padding: 0.75rem 1.35rem;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
-    .start-btn.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .pill-search input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 0.95rem;
+      width: 100%;
+      margin-left: 0.65rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      max-width: 680px;
+    }
+
+    .pill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(20, 24, 34, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      transition: all 0.2s ease;
+    }
+
+    .pill-chip:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .get-started-pill {
+      margin-top: 1.5rem;
+      padding: 0.75rem 2.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: linear-gradient(135deg, #7c3aed, #3b82f6);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.45);
+      transition: transform 0.2s ease, opacity 0.4s ease;
+    }
+
+    .get-started-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .top-corner-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
     }
   </style>
 </head>
 <body>
   <div class="ambient-light" id="ambientLight">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
+    <div class="wave-glow"></div>
   </div>
 
-  <!-- Cursive Intro Overlay -->
-  <div id="introScreen">
-    <h1 class="cursive-title"><span id="typedText"></span><span class="cursor"></span></h1>
-    <button class="start-btn" id="getStartedBtn" onclick="enterHub()">Get Started</button>
-  </div>
-
-  <!-- Header & Navigation -->
-  <header>
-    <div class="brand">MediaHub</div>
-    <nav>
-      <a href="index.html" class="nav-btn active">Home</a>
-      <a href="#gamesSection" class="nav-btn">Games</a>
-      <a href="music.html" class="nav-btn">Music</a>
-      <a href="#appsSection" class="nav-btn">Apps</a>
-      <a href="movies.html" class="nav-btn">Movies</a>
-      <a href="tv.html" class="nav-btn">TV Shows</a>
-    </nav>
-    <div class="header-actions">
-      <div class="clock-box" id="liveClock">00:00:00</div>
-      <a href="extras.html" class="action-btn secondary-btn" style="text-decoration: none;">Settings</a>
-      <button class="action-btn" onclick="cloakPage()">Cloak</button>
+  <!-- Minimal Top Bar -->
+  <div class="top-corner-bar">
+    <div class="clock-box" id="liveClock">00:00:00</div>
+    <div style="display: flex; gap: 0.6rem;">
+      <a href="extras.html" class="pill-chip">Settings</a>
+      <button type="button" class="pill-chip" id="topCloakBtn">Cloak</button>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section id="gamesSection" style="margin-bottom: 3rem;">
-      <h2>Games</h2>
-      <div class="grid" id="gamesGrid"></div>
-    </section>
+  <!-- Centered Cursive Hero -->
+  <main class="hero-center">
+    <h1 class="hero-cursive"><span id="cursiveIntroText"></span><span class="cursor-bar"></span></h1>
 
-    <section id="appsSection">
-      <h2>Apps</h2>
-      <div class="grid">
-        <a href="movies.html" class="card" style="text-decoration: none; color: inherit;">
-          <h3>Movies Player</h3>
-          <p>Stream films across 6 fast servers.</p>
-        </a>
-        <a href="tv.html" class="card" style="text-decoration: none; color: inherit;">
-          <h3>TV Shows Player</h3>
-          <p>Watch episodes by season with 6 servers.</p>
-        </a>
-        <a href="music.html" class="card" style="text-decoration: none; color: inherit;">
-          <h3>Music Hub</h3>
-          <p>Play and save YouTube or Spotify tracks.</p>
-        </a>
-        <a href="extras.html" class="card" style="text-decoration: none; color: inherit;">
-          <h3>Settings & Themes</h3>
-          <p>Customize wallpapers, colors, and tab cloaks.</p>
-        </a>
-      </div>
-    </section>
+    <form class="pill-search" id="heroSearchForm">
+      <span style="color: #94a3b8;">🔍</span>
+      <input type="text" id="heroSearchInput" placeholder="Search anything..." autocomplete="off" />
+    </form>
+
+    <div class="pill-row">
+      <a href="#gamesSection" class="pill-chip">🎮 Games</a>
+      <a href="music.html" class="pill-chip">🎵 Music</a>
+      <a href="movies.html" class="pill-chip">🎬 Movies</a>
+      <a href="tv.html" class="pill-chip">📺 TV Shows</a>
+      <a href="#appsSection" class="pill-chip">📱 Apps</a>
+    </div>
+
+    <button type="button" class="get-started-pill" id="heroGetStartedBtn">Get Started</button>
   </main>
+
+  <!-- Games & Apps Sections Below Fold -->
+  <section id="gamesSection" style="max-width: 1200px; margin: 2rem auto 4rem; padding: 0 1.5rem;">
+    <h2 style="font-family: 'Great Vibes', cursive; font-size: 3.2rem; font-weight: 400; text-align: center; color: #f59e0b; margin-bottom: 0.25rem;">Games</h2>
+    <div class="grid" id="gamesGrid"></div>
+  </section>
+
+  <section id="appsSection" style="max-width: 1200px; margin: 0 auto 4rem; padding: 0 1.5rem;">
+    <h2>Apps</h2>
+    <div class="grid">
+      <a href="movies.html" class="card" style="text-decoration: none; color: inherit;">
+        <h3>Movies</h3>
+        <p>Stream movies across 6 fast servers.</p>
+      </a>
+      <a href="tv.html" class="card" style="text-decoration: none; color: inherit;">
+        <h3>TV Shows</h3>
+        <p>Browse seasons and episodes with 6 servers.</p>
+      </a>
+      <a href="music.html" class="card" style="text-decoration: none; color: inherit;">
+        <h3>Music</h3>
+        <p>Sidebar music library and bottom player bar.</p>
+      </a>
+      <a href="extras.html" class="card" style="text-decoration: none; color: inherit;">
+        <h3>Settings</h3>
+        <p>Wallpapers, colors, tab disguises, and panic key.</p>
+      </a>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <p>
@@ -142,33 +217,57 @@
   </footer>
 
   <script>
+    // Runs immediately on every page load so cursive text ALWAYS writes out
     (function () {
-      const welcomeMessage = "Welcome to MediaHub";
-      const typedTextEl = document.getElementById("typedText");
-      const startBtnEl = document.getElementById("getStartedBtn");
-      const introScreenEl = document.getElementById("introScreen");
-      let charIndex = 0;
+      const text = "Welcome to MediaHub";
+      const target = document.getElementById("cursiveIntroText");
+      let i = 0;
 
-      window.enterHub = function () {
-        if (introScreenEl) introScreenEl.classList.add("hidden");
-        sessionStorage.setItem("mh_entered", "true");
-      };
-
-      function typeWelcome() {
-        if (!typedTextEl) return;
-        if (charIndex < welcomeMessage.length) {
-          typedTextEl.textContent += welcomeMessage.charAt(charIndex);
-          charIndex++;
-          setTimeout(typeWelcome, 80);
-        } else if (startBtnEl) {
-          startBtnEl.classList.add("visible");
+      function writeCursive() {
+        if (!target) return;
+        if (i < text.length) {
+          target.textContent += text.charAt(i);
+          i++;
+          setTimeout(writeCursive, 75);
         }
       }
+      writeCursive();
 
-      if (sessionStorage.getItem("mh_entered") === "true") {
-        if (introScreenEl) introScreenEl.style.display = "none";
-      } else {
-        setTimeout(typeWelcome, 300);
+      // Get Started smoothly scrolls to Games & Apps
+      const startBtn = document.getElementById("heroGetStartedBtn");
+      if (startBtn) {
+        startBtn.addEventListener("click", function () {
+          const gamesEl = document.getElementById("gamesSection");
+          if (gamesEl) gamesEl.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+
+      // Search bar uses saved search engine
+      const searchForm = document.getElementById("heroSearchForm");
+      if (searchForm) {
+        searchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const q = document.getElementById("heroSearchInput").value.trim();
+          if (!q) return;
+          const engine = localStorage.getItem("mh_searchEngine") || "https://google.com";
+          window.open(engine + encodeURIComponent(q), "_blank");
+        });
+      }
+
+      // Direct Cloak button listener
+      const cloakBtn = document.getElementById("topCloakBtn");
+      if (cloakBtn) {
+        cloakBtn.addEventListener("click", function () {
+          if (typeof window.cloakPage === "function") {
+            window.cloakPage();
+          } else {
+            const win = window.open("about:blank", "_blank");
+            if (win) {
+              win.document.write('<iframe src="' + window.location.href + '" style="position:fixed;inset:0;width:100%;height:100%;border:none;"></iframe>');
+              window.location.replace("https://google.com");
+            }
+          }
+        });
       }
     })();
   </script>
