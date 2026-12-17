@@ -1,1 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyChase - Social Studies Science PE Language Arts Math Reading Spanish French And More</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-light" id="ambientLight">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
 
+  <header>
+    <div class="brand">MediaHub</div>
+    <nav>
+      <a href="index.html" class="nav-btn">Home</a>
+      <a href="music.html" class="nav-btn">Music</a>
+      <a href="movies.html" class="nav-btn">Movies</a>
+      <a href="tv.html" class="nav-btn">TV Shows</a>
+      <a href="extras.html" class="nav-btn active">Settings</a>
+    </nav>
+    <div class="header-actions">
+      <div class="clock-box" id="liveClock">00:00:00</div>
+      <button class="action-btn" onclick="cloakPage()">Cloak</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>Settings & Customization</h2>
+
+    <div class="settings-panel">
+      <!-- Dark / Light Mode -->
+      <div class="setting-row">
+        <div>
+          <strong>Appearance Mode</strong>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Switch between Dark Mode and Light Mode</p>
+        </div>
+        <button class="action-btn secondary-btn" id="themeBtn" onclick="toggleTheme()">Switch to Light Mode</button>
+      </div>
+
+      <!-- Ambient Lighting -->
+      <div class="setting-row">
+        <div>
+          <strong>Ambient Lighting</strong>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Toggle the glowing background orbs</p>
+        </div>
+        <button class="action-btn secondary-btn" onclick="toggleAmbient()">Toggle Glow</button>
+      </div>
+
+      <!-- Background Colors -->
+      <div class="setting-row">
+        <div>
+          <strong>Background Colors</strong>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Choose a preset theme color or pick your own</p>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #090b10;" onclick="setBgColor('#090b10')" title="Midnight"></div>
+          <div class="swatch" style="background: #140924;" onclick="setBgColor('#140924')" title="Deep Purple"></div>
+          <div class="swatch" style="background: #061c1a;" onclick="setBgColor('#061c1a')" title="Emerald Dark"></div>
+          <div class="swatch" style="background: #1f1109;" onclick="setBgColor('#1f1109')" title="Warm Ember"></div>
+          <input type="color" value="#090b10" onchange="setBgColor(this.value)" title="Custom Color" />
+        </div>
+      </div>
+
+      <!-- Custom Wallpaper Upload -->
+      <div class="setting-row">
+        <div>
+          <strong>Custom Wallpaper</strong>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Upload an image from your device</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+          <input type="file" accept="image/*" onchange="uploadWallpaper(event)" />
+          <button class="action-btn secondary-btn" onclick="resetWallpaper()">Reset</button>
+        </div>
+      </div>
+
+      <!-- Tab Cloak Launcher -->
+      <div class="setting-row">
+        <div>
+          <strong>Tab Cloak</strong>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Open MediaHub inside an about:blank tab</p>
+        </div>
+        <button class="action-btn" onclick="cloakPage()">Launch Cloak</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
