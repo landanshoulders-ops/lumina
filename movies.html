@@ -1,1 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyChase - Social Studies Science PE Language Arts Math Reading Spanish French And More</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-light" id="ambientLight">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
 
+  <header>
+    <div class="brand">MediaHub</div>
+    <nav>
+      <a href="index.html" class="nav-btn">Home</a>
+      <a href="music.html" class="nav-btn">Music</a>
+      <a href="movies.html" class="nav-btn active">Movies</a>
+      <a href="tv.html" class="nav-btn">TV Shows</a>
+      <a href="extras.html" class="nav-btn">Settings</a>
+    </nav>
+    <div class="header-actions">
+      <div class="clock-box" id="liveClock">00:00:00</div>
+      <button class="action-btn" onclick="cloakPage()">Cloak</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>Movies</h2>
+
+    <div class="settings-panel" style="max-width: 100%; margin-bottom: 1.5rem; gap: 1rem;">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+        <input type="text" id="mediaId" placeholder="Enter Movie TMDB or IMDb ID (e.g. 533535)" value="533535" style="min-width: 260px;" />
+        <button class="action-btn" onclick="loadMedia('movie')">Load Movie</button>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; border-top: 1px solid var(--border); padding-top: 1rem;">
+        <span style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-right: 0.25rem;">Servers:</span>
+        <div id="serverButtons" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+      </div>
+    </div>
+
+    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 20px; border: 1px solid var(--border); background: #000;">
+      <iframe
+        id="mediaPlayer"
+        src=""
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="servers.js"></script>
+  <script>
+    renderServerButtons('movie');
+    loadMedia('movie');
+  </script>
+</body>
+</html>
