@@ -1,1 +1,82 @@
+<!-- 4. TAB CLOAK -->
+<div id="tab-tabcloak" class="settings-panel settings-tab-content">
+  <h3>Tab Cloak & Disguises</h3>
 
+  <!-- Tab Disguise Presets with Website Icons -->
+  <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+    <div>
+      <strong>Tab Disguise Presets</strong>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Pick a website to disguise your tab icon, title, and auto-decoy screen</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.5rem;">
+      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('mcgraw')">
+        <img src="https://google.com" width="16" height="16" alt="" /> McGraw Hill
+      </button>
+      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('clever')">
+        <img src="https://google.com" width="16" height="16" alt="" /> Clever
+      </button>
+      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('google')">
+        <img src="https://google.com" width="16" height="16" alt="" /> Google
+      </button>
+      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('drive')">
+        <img src="https://google.com" width="16" height="16" alt="" /> Google Drive
+      </button>
+      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('canvas')">
+        <img src="https://google.com" width="16" height="16" alt="" /> Canvas
+      </button>
+      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('flocabulary')">
+        <img src="https://google.com" width="16" height="16" alt="" /> Flocabulary
+      </button>
+      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('wikipedia')">
+        <img src="https://google.com" width="16" height="16" alt="" /> Wikipedia
+      </button>
+      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('classroom')">
+        <img src="https://google.com" width="16" height="16" alt="" /> Google Classroom
+      </button>
+      <button type="button" class="action-btn secondary-btn" onclick="resetDisguise()">Reset Default</button>
+    </div>
+  </div>
+
+  <!-- Auto-Decoy Home Screen When Leaving Tab -->
+  <div class="setting-row">
+    <div>
+      <strong>Auto-Decoy Home Screen on Tab Switch</strong>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Shows your picked website's home screen when you leave the tab, and returns to MediaHub when you come back</p>
+    </div>
+    <button type="button" class="action-btn" id="autoDecoyBtn" onclick="toggleAutoDecoy()">Enable Auto-Decoy</button>
+  </div>
+
+  <!-- Custom Cloak -->
+  <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+    <div>
+      <strong>Custom Cloak</strong>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Enter any custom tab title and favicon URL</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; margin-top: 0.5rem;">
+      <input type="text" id="customCloakTitle" placeholder="Custom Tab Title" style="flex: 1;" />
+      <input type="text" id="customCloakIcon" placeholder="Custom Icon URL (optional)" style="flex: 1;" />
+      <button type="button" class="action-btn" onclick="applyCustomCloak()">Apply</button>
+    </div>
+  </div>
+
+  <!-- Decoy Cloak -->
+  <div class="setting-row">
+    <div>
+      <strong>Decoy Cloak (about:blank)</strong>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Launch MediaHub in an about:blank tab and redirect this tab to a decoy site</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+      <select id="decoyDestination">
+        <option value="https://google.com">Google</option>
+        <option value="https://google.com">Google Classroom</option>
+        <option value="https://google.com">Google Drive</option>
+        <option value="https://clever.com">Clever</option>
+        <option value="https://mheducation.com">McGraw Hill</option>
+        <option value="https://instructure.com">Canvas</option>
+        <option value="https://flocabulary.com">Flocabulary</option>
+        <option value="https://wikipedia.org">Wikipedia</option>
+      </select>
+      <button type="button" class="action-btn" onclick="decoyCloak()">Decoy Cloak</button>
+    </div>
+  </div>
+</div>
