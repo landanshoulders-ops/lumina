@@ -1,1 +1,30 @@
+const GAME_FEEDS = [
+  "https://gamemonetize.com",
+  "https://gamedistribution.com"
+];
 
+async function fetchAllGameFeeds() {
+  let combined = [...FALLBACK_GAMES];
+
+  for (const feedUrl of GAME_FEEDS) {
+    try {
+      const res = await fetch(feedUrl);
+      if (!res.ok) continue;
+      const data = await res.json();
+
+      const normalized = data.map((item) => ({
+        title: item.title || item.Title || "Untitled Game",
+        category: item.category || (item.Category && item.Category[0]) || "Arcade",
+        description: (item.description || item.Description || "Play in browser.").slice(0, 90) + "...",
+        url: item.url || item.Url,
+        thumb: item.thumb || (item.Asset && item.Asset[0]) || ""
+      })).filter((g) => g.url);
+
+      combined = combined.concat(normalized);
+    } catch (e) {
+      // Skip blocked feed and try the next one
+    }
+  }
+
+  return combined;
+}
