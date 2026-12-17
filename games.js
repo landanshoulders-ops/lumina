@@ -50,3 +50,31 @@ async function initGamesHub() {
   populateCategories();
   applyGameFilters();
 }
+async function fetchLocalGamesJson() {
+  try {
+    // Pulls 2,500+ embeddable HTML5 games directly from GameMonetize
+    const res = await fetch("https://gamemonetize.com");
+    if (!res.ok) throw new Error("GameMonetize feed unavailable");
+    const data = await res.json();
+
+    if (Array.isArray(data) && data.length > 0) {
+      return data
+        .map(function (item) {
+          const rawDesc = item.description || "Play instantly in your browser.";
+          return {
+            title: item.title || "Untitled Game",
+            category: item.category || "Arcade",
+            description: rawDesc.length > 90 ? rawDesc.slice(0, 90) + "..." : rawDesc,
+            url: item.url || "",
+            thumb: item.thumb || ""
+          };
+        })
+        .filter(function (g) {
+          return g.url !== "";
+        });
+    }
+  } catch (e) {
+    console.warn("Falling back to default games:", e);
+  }
+  return FALLBACK_GAMES.slice();
+}
