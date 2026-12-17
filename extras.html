@@ -76,13 +76,57 @@
         </div>
       </div>
 
-      <!-- Tab Cloak Launcher -->
+      <!-- Tab Disguise Presets -->
+      <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+        <div>
+          <strong>Tab Disguise</strong>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Change the tab title and icon across all pages</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+          <button class="action-btn secondary-btn" onclick="setDisguise('mcgraw')">McGraw Hill</button>
+          <button class="action-btn secondary-btn" onclick="setDisguise('clever')">Clever</button>
+          <button class="action-btn secondary-btn" onclick="setDisguise('google')">Google</button>
+          <button class="action-btn secondary-btn" onclick="setDisguise('drive')">Google Drive</button>
+          <button class="action-btn secondary-btn" onclick="setDisguise('canvas')">Canvas</button>
+          <button class="action-btn secondary-btn" onclick="setDisguise('flocabulary')">Flocabulary</button>
+          <button class="action-btn secondary-btn" onclick="setDisguise('wikipedia')">Wikipedia</button>
+          <button class="action-btn secondary-btn" onclick="setDisguise('classroom')">Google Classroom</button>
+          <button class="action-btn secondary-btn" onclick="resetDisguise()">Reset Default</button>
+        </div>
+      </div>
+
+      <!-- Custom Cloak -->
+      <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
+        <div>
+          <strong>Custom Cloak</strong>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Set your own custom tab title and icon URL</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; margin-top: 0.5rem;">
+          <input type="text" id="customCloakTitle" placeholder="Custom Tab Title (e.g. Math Notes)" style="flex: 1; min-width: 180px;" />
+          <input type="text" id="customCloakIcon" placeholder="Custom Icon URL (optional)" style="flex: 1; min-width: 180px;" />
+          <button class="action-btn" onclick="applyCustomCloak()">Apply Custom Cloak</button>
+        </div>
+      </div>
+
+      <!-- Decoy Cloak -->
       <div class="setting-row">
         <div>
-          <strong>Tab Cloak</strong>
-          <p style="color: var(--text-muted); font-size: 0.85rem;">Open MediaHub inside an about:blank tab</p>
+          <strong>Decoy Cloak</strong>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Opens MediaHub in an about:blank tab and redirects this tab to a decoy site</p>
         </div>
-        <button class="action-btn" onclick="cloakPage()">Launch Cloak</button>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+          <select id="decoyDestination">
+            <option value="https://google.com">Google</option>
+            <option value="https://google.com">Google Classroom</option>
+            <option value="https://google.com">Google Drive</option>
+            <option value="https://clever.com">Clever</option>
+            <option value="https://mheducation.com">McGraw Hill</option>
+            <option value="https://instructure.com">Canvas</option>
+            <option value="https://flocabulary.com">Flocabulary</option>
+            <option value="https://wikipedia.org">Wikipedia</option>
+          </select>
+          <button class="action-btn" onclick="decoyCloak()">Decoy Cloak</button>
+        </div>
       </div>
     </div>
   </main>
