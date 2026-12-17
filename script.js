@@ -249,3 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+if (window.location.hash === "#docs") {
+  const aboutBtn = document.querySelector(".tab-side-btn[onclick*='about']");
+  if (aboutBtn) aboutBtn.click();
+}
