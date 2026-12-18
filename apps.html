@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyChase - Social Studies Science PE Language Arts Math Reading Spanish French And More</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .app-box {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .timer-display {
+      font-size: 3.2rem;
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      padding: 1rem 0;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 215px;
+      resize: vertical;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      outline: none;
+    }
+
+    .notes-area:focus {
+      border-color: var(--accent);
+    }
+
+    .calc-screen {
+      width: 100%;
+      text-align: right;
+      font-size: 1.65rem;
+      font-weight: 800;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .calc-btn {
+      padding: 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text-main);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .calc-btn:hover {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--accent);
+    }
+
+    .calc-btn.op {
+      color: var(--accent);
+    }
+
+    .calc-btn.eq {
+      background: var(--accent);
+      color: #090b10;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-light" id="ambientLight">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <header>
+    <div class="brand">MediaHub</div>
+    <nav>
+      <a href="index.html" class="nav-btn">Home</a>
+      <a href="index.html#gamesSection" class="nav-btn">Games</a>
+      <a href="music.html" class="nav-btn">Music</a>
+      <a href="movies.html" class="nav-btn">Movies & TV</a>
+      <a href="apps.html" class="nav-btn active">Apps</a>
+    </nav>
+    <div class="header-actions">
+      <div class="clock-box" id="liveClock">00:00:00</div>
+      <a href="extras.html" class="action-btn secondary-btn" style="text-decoration: none;">Settings</a>
+      <button type="button" class="action-btn" onclick="cloakPage()">Cloak</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>Utility Apps</h2>
+
+    <div class="apps-grid">
+      <!-- App 1: Study Focus Timer -->
+      <div class="app-box">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3>⏱️ Study Timer</h3>
+          <div style="display: flex; gap: 0.35rem;">
+            <button type="button" class="action-btn secondary-btn" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="setTimerMinutes(25)">25m</button>
+            <button type="button" class="action-btn secondary-btn" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="setTimerMinutes(10)">10m</button>
+            <button type="button" class="action-btn secondary-btn" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="setTimerMinutes(5)">5m</button>
+          </div>
+        </div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div style="display: flex; gap: 0.6rem; justify-content: center;">
+          <button type="button" class="action-btn" onclick="startStudyTimer()">Start</button>
+          <button type="button" class="action-btn secondary-btn" onclick="pauseStudyTimer()">Pause</button>
+          <button type="button" class="action-btn secondary-btn" onclick="resetStudyTimer()">Reset</button>
+        </div>
+      </div>
+
+      <!-- App 2: Auto-Saving Notepad -->
+      <div class="app-box">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3>📝 Quick Notepad</h3>
+          <span id="noteSaveStatus" style="font-size: 0.78rem; color: var(--text-muted);">Auto-saved</span>
+        </div>
+        <textarea id="quickNotepad" class="notes-area" placeholder="Type notes, homework reminders, or links here..."></textarea>
+        <button type="button" class="action-btn secondary-btn" style="align-self: flex-end; font-size: 0.82rem;" onclick="clearNotepad()">Clear Notes</button>
+      </div>
+
+      <!-- App 3: Calculator -->
+      <div class="app-box">
+        <h3>🧮 Calculator</h3>
+        <input type="text" id="calcDisplay" class="calc-screen" value="0" readonly />
+        <div class="calc-keys">
+          <button type="button" class="calc-btn op" onclick="calcClear()">C</button>
+          <button type="button" class="calc-btn op" onclick="calcAppend('(')">(</button>
+          <button type="button" class="calc-btn op" onclick="calcAppend(')')">)</button>
+          <button type="button" class="calc-btn op" onclick="calcAppend('/')">÷</button>
+
+          <button type="button" class="calc-btn" onclick="calcAppend('7')">7</button>
+          <button type="button" class="calc-btn" onclick="calcAppend('8')">8</button>
+          <button type="button" class="calc-btn" onclick="calcAppend('9')">9</button>
+          <button type="button" class="calc-btn op" onclick="calcAppend('*')">×</button>
+
+          <button type="button" class="calc-btn" onclick="calcAppend('4')">4</button>
+          <button type="button" class="calc-btn" onclick="calcAppend('5')">5</button>
+          <button type="button" class="calc-btn" onclick="calcAppend('6')">6</button>
+          <button type="button" class="calc-btn op" onclick="calcAppend('-')">−</button>
+
+          <button type="button" class="calc-btn" onclick="calcAppend('1')">1</button>
+          <button type="button" class="calc-btn" onclick="calcAppend('2')">2</button>
+          <button type="button" class="calc-btn" onclick="calcAppend('3')">3</button>
+          <button type="button" class="calc-btn op" onclick="calcAppend('+')">+</button>
+
+          <button type="button" class="calc-btn" onclick="calcAppend('0')">0</button>
+          <button type="button" class="calc-btn" onclick="calcAppend('.')">.</button>
+          <button type="button" class="calc-btn op" onclick="calcBackspace()">⌫</button>
+          <button type="button" class="calc-btn eq" onclick="calcEvaluate()">=</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="site-footer">
+    <p>
+      <strong>MediaHub Privacy Statement:</strong> Your themes, wallpapers, notes, and cloak settings stay 100% locally on your device—no accounts or tracking.
+      <a href="extras.html#docs">Documentation</a> | <a href="extras.html#privacy">Privacy Policy</a>
+    </p>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // 1. Study Timer Logic
+    let defaultSeconds = 25 * 60;
+    let remainingSeconds = defaultSeconds;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const mins = Math.floor(remainingSeconds / 60).toString().padStart(2, "0");
+      const secs = (remainingSeconds % 60).toString().padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = mins + ":" + secs;
+    }
+
+    window.setTimerMinutes = function (mins) {
+      pauseStudyTimer();
+      defaultSeconds = mins * 60;
+      remainingSeconds = defaultSeconds;
+      renderTimer();
+    };
+
+    window.startStudyTimer = function () {
+      if (timerInterval) return;
+      timerInterval = setInterval(function () {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          renderTimer();
+        } else {
+          pauseStudyTimer();
+          alert("Time is up!");
+        }
+      }, 1000);
+    };
+
+    window.pauseStudyTimer = function () {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    };
+
+    window.resetStudyTimer = function () {
+      pauseStudyTimer();
+      remainingSeconds = defaultSeconds;
+      renderTimer();
+    };
+
+    // 2. Auto-Saving Notepad Logic
+    const notepad = document.getElementById("quickNotepad");
+    const statusEl = document.getElementById("noteSaveStatus");
+    if (notepad) {
+      notepad.value = localStorage.getItem("mh_quickNotes") || "";
+      notepad.addEventListener("input", function () {
+        localStorage.setItem("mh_quickNotes", notepad.value);
+        if (statusEl) statusEl.textContent = "Saved just now";
+      });
+    }
+
+    window.clearNotepad = function () {
+      if (confirm("Clear all saved notes?")) {
+        notepad.value = "";
+        localStorage.removeItem("mh_quickNotes");
+      }
+    };
+
+    // 3. Calculator Logic
+    let calcExpr = "";
+    const calcScreen = document.getElementById("calcDisplay");
+
+    window.calcAppend = function (char) {
+      calcExpr += char;
+      calcScreen.value = calcExpr;
+    };
+
+    window.calcClear = function () {
+      calcExpr = "";
+      calcScreen.value = "0";
+    };
+
+    window.calcBackspace = function () {
+      calcExpr = calcExpr.slice(0, -1);
+      calcScreen.value = calcExpr || "0";
+    };
+
+    window.calcEvaluate = function () {
+      if (!calcExpr) return;
+      if (!/^[0-9+\-*/().\s]+$/.test(calcExpr)) {
+        calcScreen.value = "Error";
+        calcExpr = "";
