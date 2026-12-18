@@ -588,3 +588,17 @@ document.addEventListener("DOMContentLoaded", function () {
     topBtn.style.display = window.scrollY > 320 ? "block" : "none";
   });
 });
+window.setAccentColor = function (hexColor, glowColor) {
+  localStorage.setItem("mh_accentColor", hexColor);
+  localStorage.setItem("mh_accentGlow", glowColor || "rgba(245, 158, 11, 0.35)");
+  document.documentElement.style.setProperty("--accent", hexColor);
+  document.documentElement.style.setProperty("--accent-glow", glowColor || "rgba(245, 158, 11, 0.35)");
+};
+
+// Restore saved accent color on page load
+(function () {
+  const savedAccent = localStorage.getItem("mh_accentColor");
+  const savedGlow = localStorage.getItem("mh_accentGlow");
+  if (savedAccent) document.documentElement.style.setProperty("--accent", savedAccent);
+  if (savedGlow) document.documentElement.style.setProperty("--accent-glow", savedGlow);
+})();
