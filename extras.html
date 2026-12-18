@@ -1,82 +1,323 @@
-<!-- 4. TAB CLOAK -->
-<div id="tab-tabcloak" class="settings-panel settings-tab-content">
-  <h3>Tab Cloak & Disguises</h3>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyChase - Social Studies Science PE Language Arts Math Reading Spanish French And More</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Built-in fallback styles so Settings NEVER shows plain white/vintage text */
+    :root {
+      --bg-color: #07090e;
+      --surface: rgba(17, 21, 32, 0.78);
+      --surface-hover: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --bg-image: none;
+    }
 
-  <!-- Tab Disguise Presets with Website Icons -->
-  <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
-    <div>
-      <strong>Tab Disguise Presets</strong>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">Pick a website to disguise your tab icon, title, and auto-decoy screen</p>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.5rem;">
-      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('mcgraw')">
-        <img src="https://google.com" width="16" height="16" alt="" /> McGraw Hill
-      </button>
-      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('clever')">
-        <img src="https://google.com" width="16" height="16" alt="" /> Clever
-      </button>
-      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('google')">
-        <img src="https://google.com" width="16" height="16" alt="" /> Google
-      </button>
-      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('drive')">
-        <img src="https://google.com" width="16" height="16" alt="" /> Google Drive
-      </button>
-      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('canvas')">
-        <img src="https://google.com" width="16" height="16" alt="" /> Canvas
-      </button>
-      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('flocabulary')">
-        <img src="https://google.com" width="16" height="16" alt="" /> Flocabulary
-      </button>
-      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('wikipedia')">
-        <img src="https://google.com" width="16" height="16" alt="" /> Wikipedia
-      </button>
-      <button type="button" class="action-btn secondary-btn" style="display:inline-flex;align-items:center;gap:0.45rem;" onclick="setDisguise('classroom')">
-        <img src="https://google.com" width="16" height="16" alt="" /> Google Classroom
-      </button>
-      <button type="button" class="action-btn secondary-btn" onclick="resetDisguise()">Reset Default</button>
-    </div>
+    [data-theme="light"] {
+      --bg-color: #eef2f6;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-hover: rgba(255, 255, 255, 0.98);
+      --border: rgba(15, 23, 42, 0.1);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.6rem;
+      margin: 1.15rem auto;
+      max-width: 1250px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .brand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      color: #f8fafc;
+    }
+
+    [data-theme="light"] .brand {
+      color: #0f172a;
+    }
+
+    nav, .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--surface-hover);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .clock-box {
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .action-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #090b10;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      background: var(--surface-hover);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    main {
+      max-width: 1250px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.25rem;
+      font-weight: 800;
+    }
+
+    .settings-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .settings-layout { grid-template-columns: 1fr; }
+    }
+
+    .settings-sidebar {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .tab-side-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .tab-side-btn:hover, .tab-side-btn.active {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .settings-panel {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.75rem;
+      display: none;
+      gap: 1.25rem;
+    }
+
+    .settings-panel.active {
+      display: grid;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .disguise-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 12px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .disguise-chip:hover {
+      border-color: var(--accent);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+    }
+
+    input[type="text"], input[type="file"], input[type="color"], select {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.55rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+
+    .kbd-badge {
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-light" id="ambientLight">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
   </div>
 
-  <!-- Auto-Decoy Home Screen When Leaving Tab -->
-  <div class="setting-row">
-    <div>
-      <strong>Auto-Decoy Home Screen on Tab Switch</strong>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">Shows your picked website's home screen when you leave the tab, and returns to MediaHub when you come back</p>
+  <header>
+    <div class="brand">MediaHub</div>
+    <nav>
+      <a href="index.html" class="nav-btn">Home</a>
+      <a href="index.html#gamesSection" class="nav-btn">Games</a>
+      <a href="music.html" class="nav-btn">Music</a>
+      <a href="movies.html" class="nav-btn">Movies & TV</a>
+      <a href="extras.html" class="nav-btn active">Settings</a>
+    </nav>
+    <div class="header-actions">
+      <div class="clock-box" id="liveClock">00:00:00</div>
+      <button type="button" class="action-btn" onclick="cloakPage()">Cloak</button>
     </div>
-    <button type="button" class="action-btn" id="autoDecoyBtn" onclick="toggleAutoDecoy()">Enable Auto-Decoy</button>
-  </div>
+  </header>
 
-  <!-- Custom Cloak -->
-  <div class="setting-row" style="flex-direction: column; align-items: flex-start;">
-    <div>
-      <strong>Custom Cloak</strong>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">Enter any custom tab title and favicon URL</p>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; margin-top: 0.5rem;">
-      <input type="text" id="customCloakTitle" placeholder="Custom Tab Title" style="flex: 1;" />
-      <input type="text" id="customCloakIcon" placeholder="Custom Icon URL (optional)" style="flex: 1;" />
-      <button type="button" class="action-btn" onclick="applyCustomCloak()">Apply</button>
-    </div>
-  </div>
+  <main>
+    <h2>Settings</h2>
+    <div class="settings-layout">
+      <aside class="settings-sidebar">
+        <button type="button" class="tab-side-btn active" onclick="openSettingsTab('general', this)">General</button>
+        <button type="button" class="tab-side-btn" onclick="openSettingsTab('search', this)">Search</button>
+        <button type="button" class="tab-side-btn" onclick="openSettingsTab('appearance', this)">Appearance</button>
+        <button type="button" class="tab-side-btn" onclick="openSettingsTab('tabcloak', this)">Tab Cloak</button>
+        <button type="button" class="tab-side-btn" onclick="openSettingsTab('panic', this)">Panic</button>
+        <button type="button" class="tab-side-btn" onclick="openSettingsTab('shortcuts', this)">Shortcuts</button>
+        <button type="button" class="tab-side-btn" onclick="openSettingsTab('privacy', this)">Privacy</button>
+        <button type="button" class="tab-side-btn" onclick="openSettingsTab('data', this)">Data</button>
+        <button type="button" class="tab-side-btn" onclick="openSettingsTab('about', this)">About</button>
+      </aside>
 
-  <!-- Decoy Cloak -->
-  <div class="setting-row">
-    <div>
-      <strong>Decoy Cloak (about:blank)</strong>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">Launch MediaHub in an about:blank tab and redirect this tab to a decoy site</p>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-      <select id="decoyDestination">
-        <option value="https://google.com">Google</option>
-        <option value="https://google.com">Google Classroom</option>
-        <option value="https://google.com">Google Drive</option>
-        <option value="https://clever.com">Clever</option>
-        <option value="https://mheducation.com">McGraw Hill</option>
-        <option value="https://instructure.com">Canvas</option>
-        <option value="https://flocabulary.com">Flocabulary</option>
-        <option value="https://wikipedia.org">Wikipedia</option>
-      </select>
-      <button type="button" class="action-btn" onclick="decoyCloak()">Decoy Cloak</button>
-    </div>
-  </div>
-</div>
+      <div>
+        <div id="tab-general" class="settings-panel active">
+          <h3>General</h3>
+          <div class="setting-row">
+            <div><strong>24-Hour Clock</strong><p style="color:var(--text-muted);font-size:0.85rem;">Switch 12h AM/PM and 24h time</p></div>
+            <button type="button" class="action-btn secondary-btn" onclick="toggleClockFormat()">Toggle 12h / 24h</button>
+          </div>
+          <div class="setting-row">
+            <div><strong>Show Seconds</strong><p style="color:var(--text-muted);font-size:0.85rem;">Show or hide ticking seconds</p></div>
+            <button type="button" class="action-btn secondary-btn" onclick="toggleClockSeconds()">Toggle Seconds</button>
+          </div>
+        </div>
+
+        <div id="tab-search" class="settings-panel">
+          <h3>Search & Servers</h3>
+          <div class="setting-row">
+            <div><strong>Search Engine</strong><p style="color:var(--text-muted);font-size:0.85rem;">Used by the Home search bar</p></div>
+            <select id="searchEngineSelect" onchange="saveSetting('mh_searchEngine', this.value)">
+              <option value="https://google.com">Google</option>
+              <option value="https://duckduckgo.com">DuckDuckGo</option>
+              <option value="https://bing.com">Bing</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div><strong>Default Video Server</strong><p style="color:var(--text-muted);font-size:0.85rem;">Default server on Movies & TV</p></div>
+            <select id="defaultServerSelect" onchange="saveSetting('mh_defaultServer', this.value)">
+              <option value="0">Server 1 (VidFast)</option>
+              <option value="1">Server 2 (VidSrc.cc)</option>
+              <option value="2">Server 3 (VidSrc.xyz)</option>
+              <option value="3">Server 4 (2Embed)</option>
