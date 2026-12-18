@@ -570,3 +570,21 @@ function syncSettingsUI() {
 }
 
 function applySavedSettings() {
+// Floating "Back to Top" Button Across All Pages
+document.addEventListener("DOMContentLoaded", function () {
+  const topBtn = document.createElement("button");
+  topBtn.type = "button";
+  topBtn.textContent = "↑ Top";
+  topBtn.style.cssText =
+    "display:none;position:fixed;bottom:92px;right:24px;z-index:85;padding:0.55rem 1rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(16px);color:var(--text-main);font-weight:700;font-size:0.85rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.35);transition:transform 0.2s ease;";
+
+  topBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.body.appendChild(topBtn);
+
+  window.addEventListener("scroll", function () {
+    topBtn.style.display = window.scrollY > 320 ? "block" : "none";
+  });
+});
