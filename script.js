@@ -602,3 +602,6 @@ window.setAccentColor = function (hexColor, glowColor) {
   if (savedAccent) document.documentElement.style.setProperty("--accent", savedAccent);
   if (savedGlow) document.documentElement.style.setProperty("--accent-glow", savedGlow);
 })();
+window.launchWebApp = function (targetUrl) {
+  window.open(targetUrl, "_blank", "noopener,noreferrer");
+};
